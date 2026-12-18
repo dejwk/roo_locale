@@ -14,8 +14,16 @@ TEST(TimeAgo, Transitions) {
     const char* polish;
   };
   const Case cases[] = {
-      {0, 60, "just now", "przed chwilą"},
-      {59, 1, "just now", "przed chwilą"},
+      {0, 10, "just now", "przed chwilą"},
+      {9, 1, "just now", "przed chwilą"},
+      {10, 10, "10 seconds ago", "10 sekund temu"},
+      {19, 1, "10 seconds ago", "10 sekund temu"},
+      {20, 10, "20 seconds ago", "20 sekund temu"},
+      {35, 5, "30 seconds ago", "30 sekund temu"},
+      {40, 10, "40 seconds ago", "40 sekund temu"},
+      {49, 1, "40 seconds ago", "40 sekund temu"},
+      {50, 10, "50 seconds ago", "50 sekund temu"},
+      {59, 1, "50 seconds ago", "50 sekund temu"},
       {60, 60, "1 minute ago", "1 minutę temu"},
       {119, 1, "1 minute ago", "1 minutę temu"},
       {120, 60, "2 minutes ago", "2 minuty temu"},

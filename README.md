@@ -35,9 +35,10 @@ the resulting text.
 
 Include `roo_locale/time_ago.h` and call `roo_locale::FormatTimeAgo(seconds)`
 with whole elapsed seconds. The header uses the `@roo_locale//:roo_locale`
-Bazel target. It returns "just now" for ages under a minute, then the number
-of complete minutes, hours or days. Define `ROO_LANG=ROO_LANG_pl` for Polish.
-Other language IDs use English.
+Bazel target. It returns "just now" for the first ten seconds, then rounds
+down to ten-second increments through 59 seconds. From one minute onward it
+shows complete minutes, hours or days. Define `ROO_LANG=ROO_LANG_pl` for
+Polish. Other language IDs use English.
 
 ```cpp
 uint32_t remaining;
