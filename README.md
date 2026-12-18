@@ -37,8 +37,15 @@ Include `roo_locale/time_ago.h` and call `roo_locale::FormatTimeAgo(seconds)`
 with whole elapsed seconds. The header uses the `@roo_locale//:roo_locale`
 Bazel target. It returns "just now" for the first ten seconds, then rounds
 down to ten-second increments through 59 seconds. From one minute onward it
-shows complete minutes, hours or days. Define `ROO_LANG=ROO_LANG_pl` for
-Polish. Other language IDs use English.
+shows complete minutes, hours or days.
+
+Set `ROO_LANG` to the same language IDs supported by the calendar. English
+(`en`, `en_US`, `en_GB`) is the default and fallback. The other options are
+`pl`, `fr`, `es`, `es_ES`, `it`, `de`, `ru`, `zh`, `zh_Hans`, `hi`, and `ar`.
+For example, define `ROO_LANG=ROO_LANG_pl` for Polish. The calendar-only
+`ROO_CALENDAR_LOCALE` override leaves these labels unchanged. The formatter
+returns UTF-8 in logical order. The caller handles font coverage, shaping
+and bidirectional layout.
 
 ```cpp
 uint32_t remaining;

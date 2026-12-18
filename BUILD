@@ -63,13 +63,31 @@ cc_test(
     deps = [":roo_locale", "@googletest//:gtest_main"],
 )
 
-cc_test(
-    name = "time_ago_pl_test",
-    size = "small",
-    srcs = ["test/time_ago_test.cpp"],
-    local_defines = ["ROO_LANG=ROO_LANG_pl"],
-    deps = [":roo_locale", "@googletest//:gtest_main"],
-)
+[
+    cc_test(
+        name = "time_ago_" + lang + "_test",
+        size = "small",
+        srcs = ["test/time_ago_test.cpp"],
+        local_defines = ["ROO_LANG=ROO_LANG_" + lang],
+        deps = [":roo_locale", "@googletest//:gtest_main"],
+    )
+    for lang in [
+        "en_US",
+        "en_GB",
+        "pl",
+        "fr",
+        "es",
+        "es_ES",
+        "it",
+        "de",
+        "ru",
+        "zh",
+        "zh_Hans",
+        "hi",
+        "ar",
+        "ja",  # English fallback.
+    ]
+]
 
 calendar_selection_tests()
 
