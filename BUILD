@@ -8,6 +8,7 @@ cc_library(
     hdrs = [
         "src/roo_locale.h",
         "src/roo_locale/languages.h",
+        "src/roo_locale/time_ago.h",
     ],
     includes = ["src"],
     visibility = ["//visibility:public"],
@@ -53,6 +54,21 @@ cc_test(
     size = "small",
     srcs = ["test/language_only.cpp"],
     deps = [":roo_locale"],
+)
+
+cc_test(
+    name = "time_ago_test",
+    size = "small",
+    srcs = ["test/time_ago_test.cpp"],
+    deps = [":roo_locale", "@googletest//:gtest_main"],
+)
+
+cc_test(
+    name = "time_ago_pl_test",
+    size = "small",
+    srcs = ["test/time_ago_test.cpp"],
+    local_defines = ["ROO_LANG=ROO_LANG_pl"],
+    deps = [":roo_locale", "@googletest//:gtest_main"],
 )
 
 calendar_selection_tests()

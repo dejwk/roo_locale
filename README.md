@@ -1,6 +1,6 @@
 # roo_locale
 
-Compile-time language IDs and compact Gregorian calendar data for embedded C++.
+Compile-time language IDs, relative time formatting and Gregorian calendar data for embedded C++.
 The eleven built-in locales provide month and weekday names, date and time
 patterns, digits, the preferred clock cycle, and the first day of the week.
 
@@ -30,6 +30,20 @@ and open Serial Monitor at 115200 baud. The
 [calendar guide](docs/calendar_locales.md) covers locale selection, indexing,
 and the pattern vocabulary. Your application evaluates patterns and renders
 the resulting text.
+
+## Elapsed time
+
+Include `roo_locale/time_ago.h` and call `roo_locale::FormatTimeAgo(seconds)`
+with whole elapsed seconds. The header uses the `@roo_locale//:roo_locale`
+Bazel target. It returns "just now" for ages under a minute, then the number
+of complete minutes, hours or days. Define `ROO_LANG=ROO_LANG_pl` for Polish.
+Other language IDs use English.
+
+```cpp
+uint32_t remaining;
+std::string text = roo_locale::FormatTimeAgo(75, &remaining);
+// "1 minute ago" or "1 minutę temu". The label changes in 45 seconds.
+```
 
 The code is [MIT licensed](LICENSE). The calendar data comes from Unicode
 CLDR 48 under the [Unicode License V3](LICENSE-UNICODE).
